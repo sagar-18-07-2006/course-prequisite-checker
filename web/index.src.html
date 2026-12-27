@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172554">
+    <title>Course Advisor</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: #f3f6fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #172033;
+        --muted: #596579;
+        --border: #d8dfeb;
+        --primary: #4338ca;
+        --primary-hover: #3730a3;
+        --good: #176b3a;
+        --good-bg: #edf8f0;
+        --bad: #a52a24;
+        --bad-bg: #fff3f1;
+        --info: #475569;
+        --shadow: 0 12px 30px rgb(23 32 51 / 7%);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #101725;
+          --surface: #192334;
+          --surface-soft: #202c3f;
+          --text: #edf2fa;
+          --muted: #b2bfd1;
+          --border: #34435a;
+          --primary: #a5b4fc;
+          --primary-hover: #c7d2fe;
+          --good: #a7e4b7;
+          --good-bg: #163225;
+          --bad: #ffb4a9;
+          --bad-bg: #3a211f;
+          --info: #c4cfdf;
+          --shadow: 0 12px 30px rgb(0 0 0 / 18%);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .site-header {
+        padding: 34px 20px 38px;
+        background:
+          radial-gradient(ellipse at 85% 20%, rgb(129 140 248 / 35%), transparent 35%),
+          linear-gradient(120deg, #172554, #312e81 58%, #5b21b6);
+        color: #fff;
+      }
+
+      .header-inner,
+      main,
+      .site-footer {
+        width: min(100% - 32px, 920px);
+        margin-inline: auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #dbeafe;
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 680px;
+        margin-bottom: 8px;
+        font-size: clamp(1.7rem, 4vw, 2.45rem);
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+
+      .header-copy {
+        max-width: 640px;
+        margin-bottom: 0;
+        color: #e0e7ff;
+      }
+
+      main {
+        padding-block: 24px 12px;
+      }
+
+      .card {
+        margin-bottom: 18px;
+        padding: clamp(18px, 3vw, 26px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .step {
+        display: inline-grid;
+        width: 30px;
+        height: 30px;
+        flex: 0 0 auto;
+        place-items: center;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: var(--surface-soft);
+        color: var(--primary);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      h2 {
+        display: flex;
+        align-items: center;
+        margin-bottom: 4px;
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
+      }
+
+      h3 {
+        margin-bottom: 6px;
+        font-size: 1rem;
+      }
+
+      .helper,
+      .muted {
+        color: var(--muted);
+      }
+
+      .helper {
+        margin-bottom: 0;
+        font-size: 0.91rem;
+      }
+
+      .mode-badge {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .mode-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #16a34a;
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      select,
+      input[type="number"],
+      input[type="text"] {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      select[multiple] {
+        min-height: 180px;
+        padding: 8px;
+      }
+
+      select:focus-visible,
+      input:focus-visible,
+      button:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+        outline-offset: 2px;
+      }
+
+      .student-summary {
+        margin: 12px 0 0;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface-soft);
+        color: var(--muted);
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+      }
+
+      .student-picker {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 12px;
+      }
+
+      .secondary-button {
+        min-height: 46px;
+        padding: 10px 15px;
+        border: 1px solid var(--primary);
+        border-radius: 9px;
+        background: transparent;
+        color: var(--primary);
+        cursor: pointer;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .secondary-button:hover {
+        background: var(--surface-soft);
+      }
+
+      .new-student {
+        margin-top: 12px;
+      }
+
+      .grade-intro {
+        margin-top: 20px;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .grade-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-height: 420px;
+        overflow: auto;
+        margin-top: 12px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface-soft);
+      }
+
+      .grade-entry {
+        min-width: 0;
+      }
+
+      .grade-entry .field-label {
+        margin-bottom: 4px;
+        font-size: 0.83rem;
+      }
+
+      .form-error {
+        margin: 10px 0 0;
+        color: var(--bad);
+        font-weight: 700;
+      }
+
+      .storage-notice {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .tab-button {
+        min-height: 48px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--muted);
+        cursor: pointer;
+        font-weight: 750;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      }
+
+      .tab-button:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .tab-button[aria-selected="true"] {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .tab-button[aria-selected="true"] {
+          color: #101725;
+        }
+      }
+
+      .tab-panel[hidden],
+      [hidden] {
+        display: none !important;
+      }
+
+      .panel-intro {
+        margin-bottom: 18px;
+      }
+
+      .course-picker {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 12px;
+      }
+
+      .primary-button {
+        min-height: 46px;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .primary-button:hover {
+        background: var(--primary-hover);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .primary-button {
+          color: #101725;
+        }
+      }
+
+      .primary-button:disabled {
+        cursor: wait;
+        opacity: 0.65;
+      }
+
+      .readiness {
+        margin-top: 16px;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: var(--surface-soft);
+      }
+
+      .readiness-title {
+        margin-bottom: 8px;
+        font-weight: 800;
+      }
+
+      .readiness-empty {
+        color: var(--muted);
+        font-size: 0.91rem;
+      }
+
+      .guidance {
+        margin-top: 9px;
+        padding: 11px 12px;
+        border-left: 3px solid var(--bad);
+        border-radius: 6px;
+        background: var(--bad-bg);
+      }
+
+      .guidance p {
+        margin: 0;
+      }
+
+      .guidance p + p {
+        margin-top: 5px;
+      }
+
+      .eligible-state {
+        border-color: color-mix(in srgb, var(--good) 35%, var(--border));
+        background: var(--good-bg);
+        color: var(--good);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .plan-controls {
+        margin-top: 14px;
+      }
+
+      .action-column {
+        display: flex;
+        align-items: end;
+      }
+
+      .pref-field {
+        margin-top: 16px;
+      }
+
+      .field-help {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .result-card {
+        padding: clamp(18px, 3vw, 26px);
+      }
+
+      .result-card.error {
+        border-color: var(--bad);
+      }
+
+      .result-title {
+        margin-bottom: 4px;
+        font-size: 1.28rem;
+      }
+
+      .result-subtitle {
+        margin-bottom: 16px;
+        color: var(--muted);
+      }
+
+      .result-status {
+        display: inline-flex;
+        align-items: center;
+        margin: 4px 0 14px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .result-status.good {
+        background: var(--good-bg);
+        color: var(--good);
+      }
+
+      .result-status.bad {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+
+      .check-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .check-item {
+        padding: 13px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface-soft);
+      }
+
+      .check-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .check-name {
+        font-weight: 750;
+      }
+
+      .check-status {
+        flex: 0 0 auto;
+        font-size: 0.73rem;
+        font-weight: 850;
+        letter-spacing: 0.04em;
+      }
+
+      .check-status.good {
+        color: var(--good);
+      }
+
+      .check-status.bad {
+        color: var(--bad);
+      }
+
+      .check-status.info {
+        color: var(--info);
+      }
+
+      .check-reason,
+      .check-advice {
+        margin: 0;
+        font-size: 0.91rem;
+      }
+
+      .check-advice {
+        margin-top: 6px;
+        color: var(--muted);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th,
+      td {
+        min-width: 100px;
+        padding: 11px 13px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--surface-soft);
+        font-size: 0.82rem;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .course-list {
+        margin: 12px 0;
+        padding-left: 22px;
+      }
+
+      .course-list li {
+        margin: 7px 0;
+      }
+
+      .notice {
+        margin-top: 20px;
+        padding: 13px 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .site-footer {
+        padding-block: 8px 26px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        .site-header {
+          padding: 27px 0 30px;
+        }
+
+        .header-inner,
+        main,
+        .site-footer {
+          width: min(100% - 24px, 920px);
+        }
+
+        .section-heading {
+          flex-direction: column;
+        }
+
+        .tabs {
+          grid-template-columns: 1fr;
+        }
+
+        .tab-button {
+          text-align: left;
+        }
+
+        .course-picker,
+        .form-grid,
+        .student-picker,
+        .grade-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .primary-button {
+          width: 100%;
+        }
+
+        .check-heading {
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <p class="eyebrow">Academic planning assistant</p>
+        <h1>Plan your next course with confidence</h1>
+        <p class="header-copy">
+          Check course eligibility, understand what is blocking registration,
+          and get a clear next step based on the catalog rules.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="student-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="student-heading"><span class="step">1</span>Choose a student</h2>
+            <p class="helper">Choose a saved profile or add a new student.</p>
+          </div>
+          <span class="mode-badge"><span class="mode-dot" aria-hidden="true"></span><span id="mode-label">Loading advisor...</span></span>
+        </div>
+        <div class="student-picker">
+          <div>
+            <label class="field-label" for="stu">Student profile</label>
+            <select id="stu" aria-describedby="prof"></select>
+          </div>
+          <button id="show-add-student" class="secondary-button" type="button" disabled
+                  aria-expanded="false" aria-controls="new-student">
+            Add a student
+          </button>
+        </div>
+        <p id="prof" class="student-summary" aria-live="polite"></p>
+        <p id="catname" class="field-help"></p>
+        <p id="student-notice" class="storage-notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="new-student" class="card new-student" aria-labelledby="new-student-heading" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="new-student-heading">Add student details</h2>
+            <p class="helper">The advisor lists courses that could have been offered before this semester. Profiles are saved in this browser.</p>
+          </div>
+        </div>
+        <form id="student-form">
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="new-name">Student name</label>
+              <input id="new-name" type="text" maxlength="80" autocomplete="name" required>
+            </div>
+            <div>
+              <label class="field-label" for="new-program">Branch</label>
+              <select id="new-program" required>
+                <option value="AI&amp;DS">AI &amp; DS</option>
+                <option value="CSE">CSE</option>
+                <option value="M&amp;C">M &amp; C</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="new-semester">Current / next semester</label>
+              <select id="new-semester" required>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="new-cgpa">Current CGPA</label>
+              <input id="new-cgpa" type="number" min="0" max="10" step="0.1" value="0" required>
+            </div>
+          </div>
+
+          <div class="panel-intro grade-intro">
+            <h3>Course grades</h3>
+            <p id="grade-help" class="helper">For each listed course, choose the grade or mark it as not taken.</p>
+          </div>
+          <div id="expected-grades" class="grade-grid" aria-describedby="grade-help"></div>
+          <p id="student-form-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Save and use this student</button>
+            <button id="cancel-add-student" class="secondary-button" type="button">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Advisor tools">
+        <button id="tab-check" class="tab-button" type="button" role="tab"
+                aria-selected="true" aria-controls="t-check" data-t="check">
+          Check a course
+        </button>
+        <button id="tab-plan" class="tab-button" type="button" role="tab"
+                aria-selected="false" aria-controls="t-plan" data-t="plan" tabindex="-1">
+          Build a roadmap
+        </button>
+        <button id="tab-rec" class="tab-button" type="button" role="tab"
+                aria-selected="false" aria-controls="t-rec" data-t="rec" tabindex="-1">
+          Get recommendations
+        </button>
+      </nav>
+
+      <section id="t-check" class="card tab-panel" role="tabpanel"
+               aria-labelledby="tab-check">
+        <div class="panel-intro">
+          <h2><span class="step">2</span>Check course eligibility</h2>
+          <p class="helper">Choose a course to see the rules, reasons, and recommended next steps.</p>
+        </div>
+        <div class="course-picker">
+          <div>
+            <label class="field-label" for="c_course">Course</label>
+            <select id="c_course"></select>
+          </div>
+          <button id="b_check" class="primary-button" type="button">Show full explanation</button>
+        </div>
+        <div id="course-readiness" class="readiness" role="status" aria-live="polite">
+          <span class="readiness-empty">Choose a course to see the eligibility summary.</span>
+        </div>
+      </section>
+
+      <section id="t-plan" class="card tab-panel" role="tabpanel"
+               aria-labelledby="tab-plan" hidden>
+        <div class="panel-intro">
+          <h2><span class="step">2</span>Build a course roadmap</h2>
+          <p class="helper">Select one or more goals. The advisor finds the shortest valid semester plan.</p>
+        </div>
+        <label class="field-label" for="p_t">Target courses</label>
+        <select id="p_t" multiple size="7" aria-describedby="plan-help"></select>
+        <p id="plan-help" class="field-help">On a computer, hold Ctrl (Windows/Linux) or Command (Mac) to select several.</p>
+        <div class="form-grid plan-controls">
+          <div>
+            <label class="field-label" for="p_cap">Maximum credits per semester</label>
+            <input id="p_cap" type="number" min="1" max="50" value="22">
+          </div>
+          <div class="action-column">
+            <button id="b_plan" class="primary-button" type="button">Generate shortest plan</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="t-rec" class="card tab-panel" role="tabpanel"
+               aria-labelledby="tab-rec" hidden>
+        <div class="panel-intro">
+          <h2><span class="step">2</span>Get course recommendations</h2>
+          <p class="helper">Choose your credit range and optionally mark courses you prefer.</p>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="r_min">Minimum credits</label>
+            <input id="r_min" type="number" min="1" max="50" value="12">
+          </div>
+          <div>
+            <label class="field-label" for="r_max">Maximum credits</label>
+            <input id="r_max" type="number" min="1" max="50" value="22">
+          </div>
+        </div>
+        <label class="field-label pref-field" for="r_pref">Preferred courses (optional)</label>
+        <select id="r_pref" multiple size="6" aria-describedby="pref-help"></select>
+        <p id="pref-help" class="field-help">On a computer, hold Ctrl (Windows/Linux) or Command (Mac) to select several.</p>
+        <button id="b_rec" class="primary-button" type="button">Recommend courses</button>
+      </section>
+
+      <section id="out" class="card result-card" aria-live="polite" hidden></section>
+
+      <aside class="notice">
+        This advisor uses sample student records and illustrative course rules.
+        Confirm registration decisions with your department or academic advisor.
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      Course advice is generated from the rules configured in the sample catalog.
+    </footer>
+
+    <script>
+      /*__DATA__*/
+      /*__ENGINE__*/
+
+      const $ = (id) => document.getElementById(id);
+      let M;
+      let readinessRequest = 0;
+
+      const esc = (value) => String(value).replace(/[&<>"]/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+      }[char]));
+
+      const branchName = (program) => ({
+        "AI&DS": "AI & DS",
+        "M&C": "M & C",
+      }[program] || program);
+
+      const STORAGE_KEY = "courseAdvisor.addedStudents.v1";
+      const validGrades = ["A", "B", "C", "D", "F"];
+      let mode = "server";
+
+      async function api(url, body) {
+        if (window.location.protocol === "file:") {
+          mode = "offline engine (browser)";
+          $("mode-label").textContent = mode;
+          return LOCAL[url](body);
+        }
+
+        let response;
+        try {
+          response = await fetch(url, body ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          } : {});
+        } catch (error) {
+          mode = "offline engine (browser)";
+          $("mode-label").textContent = mode;
+          return LOCAL[url](body);
+        }
+
+        if (!response.ok) {
+          let message = "Request failed";
+          try {
+            const result = await response.json();
+            message = result.error || message;
+          } catch (error) {
+            // Keep the generic HTTP message when the server does not return JSON.
+          }
+          throw new Error(message);
+        }
+        return response.json();
+      }
+
+      const post = api;
+      const selectedValues = (id) => [...$(id).selectedOptions].map((option) => option.value);
+
+      function loadAddedStudents() {
+        try {
+          const stored = window.localStorage.getItem(STORAGE_KEY);
+          if (!stored) return [];
+
+          const students = JSON.parse(stored);
+          if (!Array.isArray(students)) {
+            throw new Error("Saved student data must be a list.");
+          }
+          return students.map((student) => {
+            if (!student || typeof student !== "object"
+                || typeof student.id !== "string" || !student.id.startsWith("custom-")
+                || typeof student.name !== "string" || !student.name.trim()
+                || student.name.length > 80
+                || !["AI&DS", "CSE", "M&C"].includes(student.program)
+                || !Number.isInteger(student.semester)
+                || student.semester < 1 || student.semester > 8
+                || !Number.isFinite(student.cgpa) || student.cgpa < 0 || student.cgpa > 10
+                || !student.grades || typeof student.grades !== "object"
+                || Array.isArray(student.grades)) {
+              throw new Error("A saved student profile has invalid details.");
+            }
+            const availableCodes = new Set(
+              previouslyAvailableCourses(student.program, student.semester)
+                .map((course) => course.code),
+            );
+            for (const [code, grade] of Object.entries(student.grades)) {
+              if (!availableCodes.has(code) || !validGrades.includes(grade)) {
+                throw new Error(`Saved grade data for ${code} is invalid.`);
+              }
+            }
+            return { ...student, custom: true };
+          });
+        } catch (error) {
+          $("student-notice").textContent =
+            `Could not read saved students from this browser: ${error.message || String(error)}`;
+          return [];
+        }
+      }
+
+      function saveAddedStudents() {
+        try {
+          const customStudents = M.students.filter((student) => student.custom);
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(customStudents));
+          return true;
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function studentRequest() {
+        const student = M.students.find((item) => item.id === $("stu").value);
+        if (!student) throw new Error("Select a student profile first.");
+
+        const request = { student: student.id };
+        if (student.custom) {
+          request.student_details = {
+            name: student.name,
+            program: student.program,
+            semester: student.semester,
+            cgpa: student.cgpa,
+            grades: student.grades,
+          };
+        }
+        return request;
+      }
+
+      function showResult(markup, isError = false) {
+        $("out").hidden = false;
+        $("out").classList.toggle("error", isError);
+        $("out").innerHTML = markup;
+      }
+
+      async function runAction(button, action) {
+        button.disabled = true;
+        const originalLabel = button.textContent;
+        button.textContent = "Working...";
+        showResult('<p class="helper">Checking the catalog rules...</p>');
+
+        try {
+          await action();
+        } catch (error) {
+          showResult(
+            `<h2 class="result-title">Could not complete the request</h2><p>${esc(error.message || String(error))}</p>`,
+            true,
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }
+      }
+
+      function renderStudentSummary() {
+        const student = M.students.find((item) => item.id === $("stu").value);
+        if (!student) return;
+
+        const completed = Object.entries(student.grades)
+          .map(([course, grade]) => `${course}: ${grade}`)
+          .join(", ") || "No completed courses listed";
+
+        $("prof").textContent =
+          `${branchName(student.program)} | Semester ${student.semester} | CGPA ${student.cgpa} | ${completed}`;
+      }
+
+      function renderStudentOptions(selectedId = "") {
+        $("stu").innerHTML = M.students.map((student) => `
+          <option value="${esc(student.id)}">
+            ${esc(student.name)} — ${esc(branchName(student.program))}, semester ${student.semester}
+          </option>
+        `).join("");
+        if (selectedId) $("stu").value = selectedId;
+        renderStudentSummary();
+      }
+
+      function offeredIn(course, semester) {
+        return course.offered === "both"
+          || ((semester % 2 === 1) === (course.offered === "odd"));
+      }
+
+      function previouslyAvailableCourses(program, semester) {
+        return M.courses
+          .filter((course) => {
+            const branchAllowed = !course.programs.length || course.programs.includes(program);
+            if (!branchAllowed || course.min_semester >= semester) return false;
+            for (let term = course.min_semester; term < semester; term += 1) {
+              if (offeredIn(course, term)) return true;
+            }
+            return false;
+          })
+          .sort((left, right) =>
+            left.min_semester - right.min_semester || left.code.localeCompare(right.code));
+      }
+
+      function renderExpectedGrades() {
+        const program = $("new-program").value;
+        const semester = Number($("new-semester").value);
+        const courses = previouslyAvailableCourses(program, semester);
+
+        $("grade-help").textContent = courses.length
+          ? `Choose a grade or "Not taken" for every course that could have been offered before semester ${semester}.`
+          : `No earlier courses are listed for ${branchName(program)} before semester ${semester}.`;
+
+        $("expected-grades").innerHTML = courses.length
+          ? courses.map((course) => `
+            <div class="grade-entry">
+              <label class="field-label" for="grade-${esc(course.code)}">
+                ${esc(course.code)} — ${esc(course.title)}
+              </label>
+              <select id="grade-${esc(course.code)}" data-course="${esc(course.code)}" required>
+                <option value="" selected disabled>Choose grade or status</option>
+                <option value="NOT_TAKEN">Not taken</option>
+                ${validGrades.map((grade) => `<option value="${grade}">Grade ${grade}</option>`).join("")}
+              </select>
+            </div>
+          `).join("")
+          : '<p class="helper">You can save the profile without course grades for now.</p>';
+      }
+
+      function setStudentFormOpen(open) {
+        $("new-student").hidden = !open;
+        $("show-add-student").setAttribute("aria-expanded", String(open));
+        if (open) {
+          $("student-form-error").hidden = true;
+          renderExpectedGrades();
+          $("new-name").focus();
+        }
+      }
+
+      function handleNewStudentSubmit(event) {
+        event.preventDefault();
+        const formError = $("student-form-error");
+        formError.hidden = true;
+
+        const gradeSelects = [...$("expected-grades").querySelectorAll("[data-course]")];
+        const missingGrade = gradeSelects.find((select) => !select.value);
+        if (missingGrade) {
+          formError.textContent = "Choose a grade or 'Not taken' for every course shown.";
+          formError.hidden = false;
+          missingGrade.focus();
+          return;
+        }
+
+        const grades = {};
+        gradeSelects.forEach((select) => {
+          if (select.value !== "NOT_TAKEN") {
+            grades[select.dataset.course] = select.value;
+          }
+        });
+
+        const student = {
+          id: `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+          name: $("new-name").value.trim(),
+          program: $("new-program").value,
+          semester: Number($("new-semester").value),
+          cgpa: Number($("new-cgpa").value),
+          grades,
+          custom: true,
+        };
+
+        if (!student.name) {
+          formError.textContent = "Enter the student's name.";
+          formError.hidden = false;
+          $("new-name").focus();
+          return;
+        }
+        if (!Number.isFinite(student.cgpa) || student.cgpa < 0 || student.cgpa > 10) {
+          formError.textContent = "CGPA must be between 0 and 10.";
+          formError.hidden = false;
+          $("new-cgpa").focus();
+          return;
+        }
+
+        M.students.push(student);
+        const persisted = saveAddedStudents();
+        $("student-notice").textContent = persisted
+          ? "Student saved in this browser and added to the student list."
+          : "Student added for this session, but browser storage is unavailable so it will not remain after closing this page.";
+        renderStudentOptions(student.id);
+        setStudentFormOpen(false);
+        refreshReadiness();
+      }
+
+      function fillSelect(id, courses, placeholder = "") {
+        const options = courses.map((course) =>
+          `<option value="${esc(course.code)}">${esc(course.code)} — ${esc(course.title)} (${course.credits} credits)</option>`
+        ).join("");
+        $(id).innerHTML = placeholder
+          ? `<option value="">${esc(placeholder)}</option>${options}`
+          : options;
+      }
+
+      function setActiveTab(tabName) {
+        document.querySelectorAll(".tab-button").forEach((button) => {
+          const active = button.dataset.t === tabName;
+          button.setAttribute("aria-selected", String(active));
+          button.tabIndex = active ? 0 : -1;
+        });
+
+        ["check", "plan", "rec"].forEach((name) => {
+          $(`t-${name}`).hidden = name !== tabName;
+        });
+        $("out").hidden = true;
+      }
+
+      function renderEligibility(result) {
+        const failures = result.checks.filter((check) => check.blocking && !check.ok);
+        const status = result.eligible
+          ? '<span class="result-status good">Eligible to register</span>'
+          : '<span class="result-status bad">Not eligible yet</span>';
+
+        const checks = result.checks.map((check) => {
+          const state = !check.blocking ? "info" : check.ok ? "good" : "bad";
+          const label = !check.blocking ? "INFORMATION" : check.ok ? "PASS" : "NEEDS ACTION";
+          return `
+            <article class="check-item">
+              <div class="check-heading">
+                <span class="check-name">${esc(check.name)}</span>
+                <span class="check-status ${state}">${label}</span>
+              </div>
+              <p class="check-reason">${esc(check.msg)}</p>
+              ${check.advice ? `<p class="check-advice"><strong>What to do:</strong> ${esc(check.advice)}</p>` : ""}
+            </article>
+          `;
+        }).join("");
+
+        const summary = failures.length
+          ? `${failures.length} requirement${failures.length === 1 ? "" : "s"} need attention.`
+          : "All blocking requirements are satisfied.";
+
+        showResult(`
+          <h2 class="result-title">${esc(result.course)}</h2>
+          <p class="result-subtitle">${summary}</p>
+          ${status}
+          <div class="check-list">${checks}</div>
+        `);
+      }
+
+      async function refreshReadiness() {
+        const requestId = ++readinessRequest;
+        const course = $("c_course").value;
+        const container = $("course-readiness");
+
+        if (!course) {
+          container.className = "readiness";
+          container.innerHTML = '<span class="readiness-empty">Choose a course to see the eligibility summary.</span>';
+          return;
+        }
+
+        container.className = "readiness";
+        container.innerHTML = '<span class="readiness-empty">Checking eligibility...</span>';
+
+        try {
+          const result = await post("/api/check", { ...studentRequest(), course });
+          if (requestId !== readinessRequest) return;
+
+          if (result.eligible) {
+            const notes = result.checks.filter((check) => !check.blocking && check.advice);
+            container.classList.add("eligible-state");
+            container.innerHTML = `
+              <p class="readiness-title">Eligible to take ${esc(course)} this semester.</p>
+              ${notes.map((check) => `<p>${esc(check.msg)} ${esc(check.advice)}</p>`).join("")}
+            `;
+          } else {
+            const failures = result.checks.filter((check) => check.blocking && !check.ok);
+            container.innerHTML = `
+              <p class="readiness-title">Not eligible yet — review these requirements:</p>
+              ${failures.map((check) => `
+                <div class="guidance">
+                  <p><strong>Why — ${esc(check.name)}:</strong> ${esc(check.msg)}</p>
+                  <p><strong>What to do:</strong> ${esc(check.advice)}</p>
+                </div>
+              `).join("")}
+            `;
+          }
+        } catch (error) {
+          if (requestId === readinessRequest) {
+            container.textContent = error.message || String(error);
+          }
+        }
+      }
+
+      async function checkSelectedCourse() {
+        if (!$("c_course").value) {
+          showResult("<p>Select a course first.</p>", true);
+          return;
+        }
+        const result = await post("/api/check", {
+          ...studentRequest(),
+          course: $("c_course").value,
+        });
+        renderEligibility(result);
+      }
+
+      async function buildPlan() {
+        const targets = selectedValues("p_t");
+        if (!targets.length) {
+          showResult("<p>Select at least one target course.</p>", true);
+          return;
+        }
+
+        const result = await post("/api/plan", {
+          ...studentRequest(),
+          targets,
+          max_credits: $("p_cap").value,
+        });
+
+        if (!result.feasible) {
+          showResult(`<h2 class="result-title">No plan found</h2><p>${esc(result.reason)}</p>`, true);
+          return;
+        }
+
+        if (!result.schedule.length) {
+          showResult(`<h2 class="result-title">Goal already completed</h2><p>${esc(result.reason)}</p>`);
+          return;
+        }
+
+        const rows = result.schedule.map((semester) => `
+          <tr>
+            <td>Semester ${semester.semester}</td>
+            <td>${semester.credits}</td>
+            <td>${semester.courses.map(esc).join("<br>")}</td>
+          </tr>
+        `).join("");
+
+        showResult(`
+          <h2 class="result-title">Your shortest roadmap</h2>
+          <p class="result-subtitle">${result.horizon} semester(s) | ${esc(result.effort)}</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Credits</th><th>Courses</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          ${result.warnings.map((warning) => `<p class="guidance">${esc(warning)}</p>`).join("")}
+        `);
+      }
+
+      async function recommendCourses() {
+        const result = await post("/api/recommend", {
+          ...studentRequest(),
+          min_credits: $("r_min").value,
+          max_credits: $("r_max").value,
+          prefer: selectedValues("r_pref"),
+        });
+
+        if (!result.courses.length) {
+          showResult(`
+            <h2 class="result-title">No matching course set</h2>
+            <p>Try changing the credit range or review the eligible course list.</p>
+            <p class="muted">Eligible candidates: ${esc(result.candidates.join(", ") || "none")}</p>
+          `, true);
+          return;
+        }
+
+        showResult(`
+          <h2 class="result-title">Recommended course set</h2>
+          <p class="result-subtitle">${result.credits} total credits</p>
+          <ul class="course-list">${result.courses.map((course) => `<li>${esc(course)}</li>`).join("")}</ul>
+          <p class="muted">Priority score ${result.score}. Search explored ${result.explored} combinations.</p>
+        `);
+      }
+
+      async function initialize() {
+        try {
+          M = await api("/api/meta");
+          M.students = [...M.students, ...loadAddedStudents()];
+          $("show-add-student").disabled = false;
+          $("mode-label").textContent = mode;
+          $("catname").textContent = `Catalog: ${M.catalog}`;
+          renderStudentOptions(M.students[0]?.id || "");
+          fillSelect("c_course", M.courses, "Select a course");
+          fillSelect("p_t", M.courses);
+          fillSelect("r_pref", M.courses);
+          refreshReadiness();
+        } catch (error) {
+          $("mode-label").textContent = "Advisor unavailable";
+          showResult(`<h2 class="result-title">Could not load the advisor</h2><p>${esc(error.message || String(error))}</p>`, true);
+        }
+      }
+
+      document.querySelectorAll(".tab-button").forEach((button) => {
+        button.addEventListener("click", () => setActiveTab(button.dataset.t));
+        button.addEventListener("keydown", (event) => {
+          const tabs = [...document.querySelectorAll(".tab-button")];
+          const currentIndex = tabs.indexOf(button);
+          let nextIndex = currentIndex;
+
+          if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+          if (nextIndex === currentIndex) return;
+
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          setActiveTab(tabs[nextIndex].dataset.t);
+        });
+      });
+
+      $("stu").addEventListener("change", () => {
+        renderStudentSummary();
+        refreshReadiness();
+      });
+      $("show-add-student").addEventListener("click", () => {
+        setStudentFormOpen($("new-student").hidden);
+      });
+      $("cancel-add-student").addEventListener("click", () => setStudentFormOpen(false));
+      $("new-program").addEventListener("change", renderExpectedGrades);
+      $("new-semester").addEventListener("change", renderExpectedGrades);
+      $("student-form").addEventListener("submit", handleNewStudentSubmit);
+      $("c_course").addEventListener("change", refreshReadiness);
+      $("b_check").addEventListener("click", () => runAction($("b_check"), checkSelectedCourse));
+      $("b_plan").addEventListener("click", () => runAction($("b_plan"), buildPlan));
+      $("b_rec").addEventListener("click", () => runAction($("b_rec"), recommendCourses));
+
+      initialize();
+    </script>
+  </body>
+</html>

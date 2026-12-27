@@ -1,0 +1,8 @@
+{
+ "id": "stu_c",
+ "name": "Sample Student C (fresher)",
+ "program": "AI&DS",
+ "next_semester": 1,
+ "cgpa": 0.0,
+ "grades": {}
+}

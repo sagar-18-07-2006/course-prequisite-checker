@@ -1,0 +1,130 @@
+{
+  "description": "Synthetic example records for demonstration only; these are not real student records.",
+  "students": [
+    {
+      "id": "stu_d",
+      "name": "Sample Student D - CSE, semester 5",
+      "program": "CSE",
+      "batch": "2023",
+      "next_semester": 5,
+      "cgpa": 7.2,
+      "grades": {
+        "MA101": "B",
+        "CS101": "A",
+        "HS101": "B",
+        "MA102": "B",
+        "CS102": "B",
+        "CS103": "C",
+        "CS203": "B",
+        "CS201": "B",
+        "CS202": "B",
+        "CS302": "B"
+      }
+    },
+    {
+      "id": "stu_e",
+      "name": "Sample Student E - CSE, semester 3",
+      "program": "CSE",
+      "batch": "2024",
+      "next_semester": 3,
+      "cgpa": 5.8,
+      "grades": {
+        "MA101": "C",
+        "CS101": "C",
+        "HS101": "B",
+        "MA102": "D",
+        "CS102": "C",
+        "CS103": "F"
+      }
+    },
+    {
+      "id": "stu_f",
+      "name": "Sample Student F - M&C, semester 1",
+      "program": "M&C",
+      "batch": "2025",
+      "next_semester": 1,
+      "cgpa": 0.0,
+      "grades": {}
+    },
+    {
+      "id": "stu_g",
+      "name": "Sample Student G - M&C, semester 5",
+      "program": "M&C",
+      "batch": "2023",
+      "next_semester": 5,
+      "cgpa": 7.0,
+      "grades": {
+        "MA101": "A",
+        "CS101": "B",
+        "HS101": "B",
+        "MA102": "B",
+        "CS102": "B",
+        "CS103": "C",
+        "CS203": "B",
+        "CS201": "B",
+        "CS202": "C",
+        "CS302": "B"
+      }
+    },
+    {
+      "id": "stu_h",
+      "name": "Sample Student H - AI & DS, semester 4",
+      "program": "AI&DS",
+      "batch": "2024",
+      "next_semester": 4,
+      "cgpa": 5.9,
+      "grades": {
+        "MA101": "B",
+        "CS101": "B",
+        "HS101": "C",
+        "MA102": "C",
+        "CS102": "C",
+        "CS103": "D",
+        "AD201": "C",
+        "AD201L": "B",
+        "CS203": "C"
+      }
+    },
+    {
+      "id": "stu_i",
+      "name": "Sample Student I - AI & DS, semester 6",
+      "program": "AI&DS",
+      "batch": "2022",
+      "next_semester": 6,
+      "cgpa": 6.7,
+      "grades": {
+        "MA101": "B",
+        "CS101": "B",
+        "HS101": "B",
+        "MA102": "C",
+        "CS102": "B",
+        "CS103": "C",
+        "CS203": "C",
+        "CS201": "C",
+        "AD201": "D",
+        "CS202": "B"
+      }
+    },
+    {
+      "id": "stu_j",
+      "name": "Sample Student J - M&C, semester 7",
+      "program": "M&C",
+      "batch": "2022",
+      "next_semester": 7,
+      "cgpa": 8.1,
+      "grades": {
+        "MA101": "A",
+        "CS101": "A",
+        "HS101": "B",
+        "MA102": "A",
+        "CS102": "B",
+        "CS103": "B",
+        "CS203": "B",
+        "CS201": "B",
+        "CS202": "A",
+        "CS302": "B",
+        "CS204": "B"
+      }
+    }
+  ]
+}

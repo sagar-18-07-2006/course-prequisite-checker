@@ -1,0 +1,15 @@
+{
+ "id": "stu_b",
+ "name": "Sample Student B",
+ "program": "AI&DS",
+ "next_semester": 3,
+ "cgpa": 5.4,
+ "grades": {
+  "MA101": "B",
+  "CS101": "C",
+  "HS101": "B",
+  "MA102": "D",
+  "CS102": "C",
+  "CS103": "F"
+ }
+}

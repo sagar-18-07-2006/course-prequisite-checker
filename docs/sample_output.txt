@@ -1,0 +1,83 @@
+
+======================================================================
+1. Catalog validation (graph / cycle detection)
+======================================================================
+Catalog: SAMPLE catalog (illustrative, NOT an official IIIT Raichur catalog)  (28 courses)
+OK: no unknown references, no prerequisite cycles.
+Prerequisite levels (topological layers):
+  level 0: AD201L, AD301L, CS101, HS101, HS201, MA101, OE301
+  level 1: CS102, CS103, CS203, MA102
+  level 2: AD201, CS201, CS202, CS204
+  level 3: AD301, AD302, AD306, AD308, CS301, CS302, CS303, CS304
+  level 4: AD303, AD304, AD305, AD401
+  level 5: AD307
+
+======================================================================
+2. Eligibility with explanation: Student B -> AD301
+======================================================================
+Sample Student B (AIDS, next semester 3, CGPA 5.4) -> AD301 Artificial Intelligence
+  [PASS] not already passed: not taken yet
+  [PASS] program: open to all programs
+  [FAIL] minimum semester: needs semester >= 5, student is in 3
+  [PASS] offered this semester: offered in odd semesters; semester 3 is odd
+  [FAIL] CGPA: needs CGPA >= 6.0, student has 5.4
+  [FAIL] prerequisites: requires (CS201 AND MA102) -> missing: CS201 not completed
+RESULT: NOT ELIGIBLE
+
+======================================================================
+3. Eligibility with explanation: Student A -> AD302 (CGPA/grade rules)
+======================================================================
+Sample Student A (AIDS, next semester 5, CGPA 7.4) -> AD302 Deep Learning
+  [PASS] not already passed: not taken yet
+  [PASS] program: open to all programs
+  [PASS] minimum semester: needs semester >= 4, student is in 5
+  [FAIL] offered this semester: offered in even semesters; semester 5 is odd
+  [PASS] CGPA: needs CGPA >= 6.5, student has 7.4
+  [PASS] prerequisites: requires AD201 -> satisfied
+RESULT: NOT ELIGIBLE
+
+======================================================================
+4. Recommendation for next semester: Student A
+======================================================================
+Sample Student A: recommendation for semester 5 (credits 12-22)
+  Eligible candidates (8): AD301, AD301L, AD306, CS301, HS201, CS304, AD308, OE301
+  -> AD301   Artificial Intelligence (4 cr, slot D)
+  -> AD301L  Artificial Intelligence Lab (1 cr, slot F)
+  -> AD306   Big Data Analytics (3 cr, slot E)
+  -> HS201   Economics for Engineers (3 cr, slot G)
+  -> OE301   Open Elective I (3 cr, slot C)
+  Total 14 credits, priority score 19.4  [branch & bound explored 24 nodes]
+
+======================================================================
+5. Shortest roadmap to Capstone AD401: Student C (fresher)
+======================================================================
+Goal: AD401   Student: Sample Student C (fresher) (starts semester 1, credit cap 22)
+  Semester 1  (8 cr): CS101 Programming Fundamentals, MA101 Calculus and Linear Algebra
+  Semester 2  (11 cr): CS102 Data Structures, CS103 Discrete Mathematics, MA102 Probability and Statistics
+  Semester 3  (7 cr): CS201 Algorithms, CS202 Database Systems
+  Semester 4  (3 cr): CS302 Software Engineering
+  Semester 5  (4 cr): AD301 Artificial Intelligence
+  Semester 7  (6 cr): AD401 Capstone Project
+Shortest plan: 7 semester(s). Courses scheduled: 10
+  WARNING: AD301 needs CGPA >= 6.0 at registration (no CGPA yet) - cannot be verified in advance
+  WARNING: AD401 needs CGPA >= 6.0 at registration (no CGPA yet) - cannot be verified in advance
+[search effort: 7 CSP instance(s), 10 nodes, 0 backtracks]
+
+======================================================================
+6. Roadmap to Explainable AI + Capstone: Student A
+======================================================================
+Goal: AD307, AD401   Student: Sample Student A (starts semester 5, credit cap 22)
+  Semester 5  (4 cr): AD301 Artificial Intelligence
+  Semester 6  (6 cr): AD303 Natural Language Processing, CS302 Software Engineering
+  Semester 7  (9 cr): AD307 Explainable AI, AD401 Capstone Project
+Shortest plan: 3 semester(s). Courses scheduled: 5
+[search effort: 5 CSP instance(s), 5 nodes, 0 backtracks]
+
+======================================================================
+7. Search benchmark (tight 10-credit cap, 4 target courses, from scratch)
+======================================================================
+Benchmark: Sample Student C (fresher) -> AD401, AD305, AD304, AD307; 15 courses, optimal horizon 8
+Method                                       nodes @H (feasible)   nodes @H-1 (infeasible)
+Naive backtracking                                           270                        39
+Backtracking + MRV                                            38                         4
+Backtracking + MRV + Forward Checking                         15                         7

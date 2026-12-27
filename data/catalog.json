@@ -1,0 +1,403 @@
+{
+ "meta": {
+  "name": "SAMPLE catalog (illustrative, NOT an official IIIT Raichur catalog)",
+  "note": "Replace with the real curriculum by editing this file; no code changes needed."
+ },
+ "courses": [
+  {
+   "code": "MA101",
+   "title": "Calculus and Linear Algebra",
+   "credits": 4,
+   "prereq": null,
+   "min_semester": 1,
+   "offered": "odd",
+   "slot": "A",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS101",
+   "title": "Programming Fundamentals",
+   "credits": 4,
+   "prereq": null,
+   "min_semester": 1,
+   "offered": "odd",
+   "slot": "B",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "HS101",
+   "title": "Technical Communication",
+   "credits": 2,
+   "prereq": null,
+   "min_semester": 1,
+   "offered": "both",
+   "slot": "F",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "MA102",
+   "title": "Probability and Statistics",
+   "credits": 4,
+   "prereq": "MA101",
+   "min_semester": 2,
+   "offered": "even",
+   "slot": "B",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS102",
+   "title": "Data Structures",
+   "credits": 4,
+   "prereq": "CS101",
+   "min_semester": 2,
+   "offered": "even",
+   "slot": "C",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS103",
+   "title": "Discrete Mathematics",
+   "credits": 3,
+   "prereq": "MA101",
+   "min_semester": 2,
+   "offered": "even",
+   "slot": "D",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS201",
+   "title": "Algorithms",
+   "credits": 4,
+   "prereq": {
+    "all": [
+     "CS102",
+     "CS103"
+    ]
+   },
+   "min_semester": 3,
+   "offered": "odd",
+   "slot": "A",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS202",
+   "title": "Database Systems",
+   "credits": 3,
+   "prereq": "CS102",
+   "min_semester": 3,
+   "offered": "odd",
+   "slot": "B",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD201",
+   "title": "Introduction to Machine Learning",
+   "credits": 4,
+   "prereq": {
+    "all": [
+     "MA102",
+     "CS102"
+    ]
+   },
+   "min_semester": 3,
+   "offered": "odd",
+   "slot": "C",
+   "core_for": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD201L",
+   "title": "Machine Learning Lab",
+   "credits": 1,
+   "prereq": null,
+   "min_semester": 3,
+   "offered": "odd",
+   "slot": "E",
+   "coreq": [
+    "AD201"
+   ],
+   "core_for": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS203",
+   "title": "Computer Organization",
+   "credits": 3,
+   "prereq": "CS101",
+   "min_semester": 2,
+   "offered": "even",
+   "slot": "E",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS204",
+   "title": "Operating Systems",
+   "credits": 4,
+   "prereq": {
+    "all": [
+     "CS102",
+     "CS203"
+    ]
+   },
+   "min_semester": 4,
+   "offered": "even",
+   "slot": "A",
+   "core_for": [
+    "CSE"
+   ]
+  },
+  {
+   "code": "AD302",
+   "title": "Deep Learning",
+   "credits": 4,
+   "prereq": "AD201",
+   "min_semester": 4,
+   "offered": "even",
+   "slot": "E",
+   "min_cgpa": 6.5,
+   "core_for": [
+    "AI&DS"
+   ],
+   "min_prereq_grade": "C"
+  },
+  {
+   "code": "AD301",
+   "title": "Artificial Intelligence",
+   "credits": 4,
+   "prereq": {
+    "all": [
+     "CS201",
+     "MA102"
+    ]
+   },
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "D",
+   "min_cgpa": 6.0,
+   "core_for": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD301L",
+   "title": "Artificial Intelligence Lab",
+   "credits": 1,
+   "prereq": null,
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "F",
+   "coreq": [
+    "AD301"
+   ],
+   "core_for": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD303",
+   "title": "Natural Language Processing",
+   "credits": 3,
+   "prereq": {
+    "any": [
+     "AD201",
+     "AD301"
+    ]
+   },
+   "min_semester": 5,
+   "offered": "even",
+   "slot": "D",
+   "programs": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD305",
+   "title": "Reinforcement Learning",
+   "credits": 3,
+   "prereq": {
+    "all": [
+     "AD301",
+     "MA102"
+    ]
+   },
+   "min_semester": 6,
+   "offered": "even",
+   "slot": "B",
+   "programs": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD304",
+   "title": "Computer Vision",
+   "credits": 3,
+   "prereq": "AD302",
+   "min_semester": 7,
+   "offered": "odd",
+   "slot": "C",
+   "programs": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD306",
+   "title": "Big Data Analytics",
+   "credits": 3,
+   "prereq": {
+    "any": [
+     "CS202",
+     "AD201"
+    ]
+   },
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "E"
+  },
+  {
+   "code": "CS301",
+   "title": "Computer Networks",
+   "credits": 3,
+   "prereq": "CS204",
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "D",
+   "core_for": [
+    "CSE"
+   ]
+  },
+  {
+   "code": "CS302",
+   "title": "Software Engineering",
+   "credits": 3,
+   "prereq": "CS202",
+   "min_semester": 4,
+   "offered": "even",
+   "slot": "A",
+   "core_for": [
+    "CSE",
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "CS303",
+   "title": "Compilers",
+   "credits": 4,
+   "prereq": {
+    "all": [
+     "CS201",
+     "CS203"
+    ]
+   },
+   "min_semester": 5,
+   "offered": "even",
+   "slot": "E",
+   "programs": [
+    "CSE"
+   ]
+  },
+  {
+   "code": "AD307",
+   "title": "Explainable AI",
+   "credits": 3,
+   "prereq": {
+    "any": [
+     "AD302",
+     "AD303"
+    ]
+   },
+   "min_semester": 7,
+   "offered": "odd",
+   "slot": "B",
+   "min_cgpa": 7.0,
+   "programs": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "AD401",
+   "title": "Capstone Project",
+   "credits": 6,
+   "prereq": {
+    "all": [
+     "AD301",
+     "CS302"
+    ]
+   },
+   "min_semester": 7,
+   "offered": "both",
+   "slot": "F",
+   "min_cgpa": 6.0,
+   "programs": [
+    "AI&DS"
+   ],
+   "core_for": [
+    "AI&DS"
+   ]
+  },
+  {
+   "code": "HS201",
+   "title": "Economics for Engineers",
+   "credits": 3,
+   "prereq": null,
+   "min_semester": 3,
+   "offered": "both",
+   "slot": "G"
+  },
+  {
+   "code": "CS304",
+   "title": "Computer Graphics",
+   "credits": 3,
+   "prereq": "CS201",
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "F"
+  },
+  {
+   "code": "AD308",
+   "title": "Data Mining",
+   "credits": 3,
+   "prereq": "AD201",
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "G"
+  },
+  {
+   "code": "OE301",
+   "title": "Open Elective I",
+   "credits": 3,
+   "prereq": null,
+   "min_semester": 5,
+   "offered": "odd",
+   "slot": "C"
+  }
+ ]
+}
