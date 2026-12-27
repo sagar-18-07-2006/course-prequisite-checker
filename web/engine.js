@@ -21,6 +21,7 @@ function adviceFor(k,c,s){if(k.ok)return "";
  if(k.name==="CGPA")return `Your CGPA is ${f1(s.cgpa)}, below the required ${f1(c.min_cgpa)}. Improve your CGPA under your institute's grading rules, then check eligibility again.`;
  if(k.name==="prerequisites")return `Complete the missing prerequisite(s) shown above with at least grade ${c.min_prereq_grade}. For an 'OR' requirement, passing any one listed alternative is sufficient.`;
  return ""}
+ 
 function checkCourse(c,s){const k=[],sem=s.semester,add=(name,ok,msg,blocking=true)=>k.push({name,ok,msg,blocking});
  if(passed(s,c.code))add("not already passed",false,"already completed with grade "+s.grades[c.code]);
  else add("not already passed",true,c.code in s.grades?"previous grade "+s.grades[c.code]+" (retake allowed)":"not taken yet");
